@@ -72,5 +72,6 @@
 #### Batch
 * Fixed Delay schedule
 * Crond Expression 
+* [DB setup](DB_setup)
 
 #### WebMVC Project getting started
