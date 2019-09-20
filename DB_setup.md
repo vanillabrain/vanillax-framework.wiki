@@ -48,4 +48,15 @@ CREATE INDEX scheduleLog_idx01 ON ScheduleLog(script, startTime)
 ;
 CREATE INDEX ScheduleLog_statusCode_index ON ScheduleLog(statusCode)
 ;
+CREATE TABLE CommonSequenceData  ( 
+	sequenceName     	varchar(100) NOT NULL,
+	sequenceIncrement	int(11) UNSIGNED NOT NULL DEFAULT 1,
+	sequenceMinValue 	int(11) UNSIGNED NOT NULL DEFAULT 1,
+	sequenceMaxValue 	bigint(20) UNSIGNED NOT NULL DEFAULT 18446744073709551615,
+	sequenceCurValue 	bigint(20) UNSIGNED NULL DEFAULT 1,
+	sequenceCycle    	tinyint(1) NOT NULL DEFAULT 0,
+	PRIMARY KEY(sequenceName) USING BTREE
+)
+ENGINE = MyISAM
+;
 ```
