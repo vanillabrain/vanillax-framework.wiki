@@ -1,3 +1,5 @@
+[Home](Home)
+
 ## vanillax-batch DB Setup
 
 * MySQL
