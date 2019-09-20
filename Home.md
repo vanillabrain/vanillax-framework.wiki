@@ -22,12 +22,12 @@
 
 #### WebMVC
 * RESTful API
-* REST Request Handling Process
+* REST Request Handling Process (e.g. GET)
 ```
  +--------+           +-----------+     +-------------+  +------------------+ 
  | Client |           +  Filters  |     |  Service    |  | Repository (SQL) |
  +----+---+           +------+----+     +------+------+  +---------+--------+
-      |     Rest Request     |                 |                   |
+      | Rest Request (GET)   |                 |                   |
       |--------------------->|                 |                   |
       |                      |--+              |                   |
       |                      |  | preprocess   |                   |
