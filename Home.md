@@ -43,6 +43,31 @@
       |                      |                 |                   |
       |                      |                 |                   |
 ```
+* Service methods
+```
+---------------------------------------------------
+ 정의할 수 있는 함수
+---------------------------------------------------
+ def find(data) : findOne(), findMany()함수가 정의되어있지 않으면 GET 방식에서 기본 호출
+ def findOne(data) : URI 마지막에 ID 값이 정의되어있는 경우 호출. 예) /rest/myService/1234
+ def findMany(data) : URI 마지막에 ID 값이 정의되어있지 않은 경우 호출. 예) /rest/myService
+ def insert(data) : POST 방식에서 기본 호출
+ def post(data) : insert() 함수가 정의되어있지 않은 경우 POST 방식에서 호출.
+ def update(data) : PUT 방식에서 기본 호출. 결과를 반환하지 않음.
+ def put(data) : update() 함수가 정의되어있지 않은 경우 PUT 방식에서 호출. 결과를 반환하지 않음.
+ def delete(data) : DELETE 방식에서 기본 호출. 결과를 반환하지 않음.
+
+---------------------------------------------------
+ 함수 인자값 data의 내용
+---------------------------------------------------
+ data._request : HttpServletRequest
+ data._response : HttpServletResponse
+ data._param : HttpServletRequest.getParameters() 결과를 맵형태로 제공
+ data._path : 현재 서비스를 기준으로 뒷 URI. 예) http://cda.3hand.io/rest/user/info --> user라는 서비스에서 data._path는 "info"
+ data._input : POST, PUT 방식의 입력데이터. GET방식일때는 비어있는 Map이 들어온다.
+ data._input._userId : 현재 로그인한 사용자의 사용자ID
+
+```
 
 #### Batch
 * Fixed Delay schedule
