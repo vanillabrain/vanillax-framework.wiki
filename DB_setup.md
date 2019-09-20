@@ -55,8 +55,11 @@ CREATE TABLE CommonSequenceData  (
 	sequenceMaxValue 	bigint(20) UNSIGNED NOT NULL DEFAULT 18446744073709551615,
 	sequenceCurValue 	bigint(20) UNSIGNED NULL DEFAULT 1,
 	sequenceCycle    	tinyint(1) NOT NULL DEFAULT 0,
-	PRIMARY KEY(sequenceName) USING BTREE
+	PRIMARY KEY(sequenceName) 
 )
 ENGINE = MyISAM
+;
+INSERT INTO CommonSequenceData(sequenceName, sequenceIncrement, sequenceMinValue, sequenceMaxValue, sequenceCurValue, sequenceCycle)
+  VALUES('scheduleLogSeq', 1, 1, 99999999999, 8524433, 0)
 ;
 ```
