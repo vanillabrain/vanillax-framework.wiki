@@ -28,5 +28,24 @@ CREATE TABLE ActionSchedule  (
 CREATE INDEX ActionSchedule_idx01  
 	ON ActionSchedule(active)
 ;
-
+CREATE TABLE ScheduleLog  ( 
+	id         	int(11) AUTO_INCREMENT NOT NULL,
+	script     	varchar(200) NOT NULL,
+	startTime  	timestamp NULL DEFAULT null,
+	statusCode 	varchar(20) NULL DEFAULT null,
+	actionCount	int(11) NULL DEFAULT null,
+	error      	text NULL DEFAULT null,
+	endTime    	timestamp NULL DEFAULT null,
+	duration   	int(11) NULL DEFAULT null,
+	regUser    	varchar(100) NULL DEFAULT null,
+	regDate    	timestamp NULL DEFAULT null,
+	modUser    	varchar(100) NULL DEFAULT null,
+	modDate    	timestamp NULL DEFAULT null,
+	PRIMARY KEY(id) 
+)
+;
+CREATE INDEX scheduleLog_idx01 ON ScheduleLog(script, startTime)
+;
+CREATE INDEX ScheduleLog_statusCode_index ON ScheduleLog(statusCode)
+;
 ```
