@@ -62,4 +62,7 @@ ENGINE = MyISAM
 INSERT INTO CommonSequenceData(sequenceName, sequenceIncrement, sequenceMinValue, sequenceMaxValue, sequenceCurValue, sequenceCycle)
   VALUES('scheduleLogSeq', 1, 1, 99999999999, 8524433, 0)
 ;
+INSERT INTO ActionSchedule(script, intervalTime, idleTime, mainScript, preScript, postScript, errorScript, inputParam, active, scheduleType, cron, orderSeq, regUser, regDate, modUser, modDate)
+  VALUES('GLOBAL_CONFIG', 180, '02:00-05:00', NULL, 'crawler.Preprocessor', 'crawler.Postprocessor', 'common.ErrorProcessor', NULL, '', 'FD', NULL, 1, 'SYSTEM', NOW(), NULL, NULL)
+;
 ```
