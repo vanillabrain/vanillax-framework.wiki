@@ -117,12 +117,17 @@
 
 ```
 * Batch Process Classes' parameters
-    * scheduleLogDoc = StartLogger.process(vanillax.framework.batch.scheduler.ScheduleInfo)
-    * Preprocessor.process(vanillax.framework.batch.scheduler.ScheduleInfo)
-    * Action.process(vanillax.framework.batch.scheduler.ScheduleInfo)
-    * Postprocessor.process(vanillax.framework.batch.scheduler.ScheduleInfo)
-    * EndLogger.process(scheduleLogDoc)
-    * ErrorLogger.process(scheduleLogDoc, Exception)
-    * CustomErrorAction.process(vanillax.framework.batch.scheduler.ScheduleInfo, Exception)
-
+```groovy
+try{
+    vanillax.framework.batch.scheduler.ScheduleInfo scheduleInfo// read from ActionSchedule Table in DB
+    def scheduleLogDoc = StartLogger.process(scheduleInfo)
+    def result = Preprocessor.process(scheduleInfo)
+    result = Action.process(result) //result._param = ScheduleInfo.inputParam
+    Postprocessor.process(result)
+    EndLogger.process(scheduleLogDoc)
+}catch(Exception e){
+    ErrorLogger.process(scheduleLogDoc, e)
+    CustomErrorAction.process(scheduleInfo, e)
+}
+```
 #### WebMVC Project getting started
