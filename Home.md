@@ -116,5 +116,13 @@
           |                                |                  |                   |                   |                  |                  |                    |        
 
 ```
+* Batch Process Classes' parameters
+    * scheduleLogDoc = StartLogger.process(vanillax.framework.batch.scheduler.ScheduleInfo)
+    * Preprocessor.process(vanillax.framework.batch.scheduler.ScheduleInfo)
+    * Action.process(vanillax.framework.batch.scheduler.ScheduleInfo)
+    * Postprocessor.process(vanillax.framework.batch.scheduler.ScheduleInfo)
+    * EndLogger.process(scheduleLogDoc)
+    * ErrorLogger.process(scheduleLogDoc, Exception)
+    * CustomErrorAction.process(vanillax.framework.batch.scheduler.ScheduleInfo, Exception)
 
 #### WebMVC Project getting started
