@@ -91,7 +91,7 @@
           |<--+                            |                  |                   |                   |                  |                  |                    |        
           |                                |                  |                   |                   |                  |                  |                    |        
           | process() : write starting log |                  |                   |                   |                  |                  |                    |        
-          |        into ScheduleLog Table  |                  |                   |                   |                  |                  |                    |        
+          |        on ScheduleLog Table    |                  |                   |                   |                  |                  |                    |        
           |------------------------------> |                  |                   |                   |                  |                  |                    |        
           |                                |                  |                   |                   |                  |                  |                    |        
           | process() : callbacked before  |                  |                   |                   |                  |                  |                    |        
@@ -101,7 +101,7 @@
           | process() : main process       |                  |                   |                   |                  |                  |                    |        
           |---------------------------------------------------------------------> |                   |                  |                  |                    |        
           |                                |                  |                   |                   |                  |                  |                    |        
-          | process() : post process callbacked after doing main Action's process() method            |                  |                  |                    |        
+          | process() : post process. callbacked after doing main Action's process() method           |                  |                  |                    |        
           |-----------------------------------------------------------------------------------------> |                  |                  |                    |        
           |                                |                  |                   |                   |                  |                  |                    |        
           | process() : update log on ScheduleLog table in DB. invoked when batch process finished in normal             |                  |                    |        
