@@ -70,8 +70,11 @@
 ```
 
 #### Batch
-* Fixed Delay schedule
-* Crond Expression 
+* Scheduling Types
+    * Fixed Delay schedule
+    * Crond Expression 
 * [DB setup](DB_setup)
+* Batch Process Sequence
+
 
 #### WebMVC Project getting started
