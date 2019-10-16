@@ -75,6 +75,44 @@
     * Crond Expression 
 * [DB setup](DB_setup)
 * Batch Process Sequence
+```
 
+
+
+
+ +-----------------+                +-------------+    +--------------+    +--------------+    +--------------+   +--------------+   +--------------+   
+ |  WorkerDefault  |                | StartLogger |    | Preprocessor |    |    Action    |    | Postprocessor|   | EndLogger    |   | ErrorLogger  |
+ +--------+--------+                +------+------+    +------+-------+    +------+-------+    +------+-------+   +------+-------+   +------+-------+
+          |                                |                  |                   |                   |                  |                  |        
+          +---+                            |                  |                   |                   |                  |                  |        
+          |   | check idletime             |                  |                   |                   |                  |                  |        
+          |<--+                            |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          +---+                            |                  |                   |                   |                  |                  |        
+          |   | check running by           |                  |                   |                   |                  |                  |        
+          |   |  other worker              |                  |                   |                   |                  |                  |        
+          |<--+                            |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          | process() : write starting log |                  |                   |                   |                  |                  |        
+          |        into ScheduleLog Table  |                  |                   |                   |                  |                  |        
+          |------------------------------> |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          | process() : callback before    |                  |                   |                   |                  |                  |        
+          |    invoking main Action's process()               |                   |                   |                  |                  |        
+          |-------------------------------------------------> |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          | process() : main process       |                  |                   |                   |                  |                  |        
+          |---------------------------------------------------------------------> |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          | process() : post process callbacked after doing main Action's process() method            |                  |                  |        
+          |    default - update log on ScheduleLog table in DB                                        |                  |                  |        
+          |-----------------------------------------------------------------------------------------> |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+          |                                |                  |                   |                   |                  |                  |        
+
+```
 
 #### WebMVC Project getting started
