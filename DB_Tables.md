@@ -43,3 +43,16 @@
    | modDate        timestamp      modifying date             |
    +----------------------------------------------------------+
 ```
+* CommonSequenceData : Sequence Increasing Number Table
+```
+    CommonSequenceData 
+   +--------------------------------------------------------+
+   | sequenceName         varchar(100)  Sequence Name (key) |
+   +--------------------------------------------------------+
+   | sequenceIncrement    int(11)       increment term      |
+   | sequenceMinValue     int(11)       minimum value       |
+   | sequenceMaxValue     bigint(20)    maxinum value       |
+   | sequenceCurValue     bigint(20)    current value       |
+   | sequenceCycle        tinyint(1)    cycle of term       |
+   +--------------------------------------------------------+
+```
