@@ -73,6 +73,29 @@
 * Scheduling Types
     * Fixed Delay schedule
     * Crond Expression 
+* DB Tables
+```
+     ActionSchedule                                       
+   +---------------------------------------------------+
+   | script        varchar(200) 실행스크립트            |
+   +---------------------------------------------------+
+   | intervalTime  int(11)      실행주기                |
+   | idleTime      varchar(100) 미작동시간              |
+   | mainScript    varchar(200) 본처리스크립트          |
+   | preScript     varchar(200) 전처리스크립트          |
+   | postScript    varchar(200) 후처리스크립트          |
+   | errorScript   varchar(200) 오류처리스크립트        |
+   | inputParam    varchar(500) input parameter(json)  |
+   | active        char(1)      실행여부               |
+   | scheduleType  varchar(2)   schedule scheduleType  |
+   | cron          varchar(200) cron expression        |
+   | orderSeq      int(11)      나열순서               |
+   | regUser       varchar(100) 생성자                 |
+   | regDate       timestamp    생성일                 |
+   | modUser       varchar(100) 수정자                 |
+   | modDate       timestamp    수정일                 |
+   +---------------------------------------------------+
+```
 * [DB setup](DB_setup)
 * Batch Process Sequence
 ```
