@@ -53,9 +53,9 @@
  def findMany(data) : URI 마지막에 ID 값이 정의되어있지 않은 경우 호출. 예) /rest/myService
  def insert(data) : POST 방식에서 기본 호출
  def post(data) : insert() 함수가 정의되어있지 않은 경우 POST 방식에서 호출.
- def update(data) : PUT 방식에서 기본 호출. 결과를 반환하지 않음.
- def put(data) : update() 함수가 정의되어있지 않은 경우 PUT 방식에서 호출. 결과를 반환하지 않음.
- def delete(data) : DELETE 방식에서 기본 호출. 결과를 반환하지 않음.
+ def update(data) : PUT 방식에서 기본 호출. 
+ def put(data) : update() 함수가 정의되어있지 않은 경우 PUT 방식에서 호출. 
+ def delete(data) : DELETE 방식에서 기본 호출. 
 
 ---------------------------------------------------
  함수 인자값 data의 내용
