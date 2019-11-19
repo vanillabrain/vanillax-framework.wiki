@@ -23,3 +23,23 @@
    | modDate       timestamp    수정일                 |
    +---------------------------------------------------+
 ```
+
+* ScheduleLog : Log of Action
+```
+     ScheduleLog                                         
+   +----------------------------------------------------------+
+   | id             int(11)        ID                         |
+   +----------------------------------------------------------+
+   | script         varchar(200)   running script name        |
+   | startTime      timestamp      starting time of Action    |
+   | statusCode     varchar(20)    status code of Action      |
+   | actionCount    int(11)        deprecated                 |
+   | error          text           Exception stack trace      | 
+   | endTime        timestamp      ending time of Action      |
+   | duration       int(11)        gap between start end time |
+   | regUser        varchar(100)   inserting user id          |
+   | regDate        timestamp      inserting date             |
+   | modUser        varchar(100)   modifying user id          |
+   | modDate        timestamp      modifying date             |
+   +----------------------------------------------------------+
+```
