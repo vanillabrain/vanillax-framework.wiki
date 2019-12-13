@@ -122,8 +122,8 @@
 try{
     vanillax.framework.batch.scheduler.ScheduleInfo scheduleInfo// read from ActionSchedule Table in DB
     def scheduleLogDoc = StartLogger.process(scheduleInfo)
-    def resultOfPreprocessor = Preprocessor.process(scheduleInfo)
-    def result = Action.process(resultOfPreprocessor ) //result._param = ScheduleInfo.inputParam
+    def ouputOfPreprocessor = Preprocessor.process(scheduleInfo)
+    def result = Action.process(ouputOfPreprocessor) //result._param = ScheduleInfo.inputParam
     Postprocessor.process(result)
     EndLogger.process(scheduleLogDoc)
 }catch(Exception e){
