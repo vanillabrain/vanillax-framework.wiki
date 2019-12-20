@@ -4,7 +4,7 @@
 
 * MySQL
 ```
-CREATE TABLE ActionSchedule  ( 
+CREATE TABLE VXBATCH_ActionSchedule  ( 
 	script      	varchar(200) COMMENT '실행스크립트' NOT NULL,
 	intervalTime	int(11) COMMENT '실행주기' NULL DEFAULT null,
 	idleTime    	varchar(100) COMMENT '미작동시간' NULL DEFAULT null,
@@ -24,10 +24,10 @@ CREATE TABLE ActionSchedule  (
 	PRIMARY KEY(script)
 );
 
-CREATE INDEX ActionSchedule_idx01  
-	ON ActionSchedule(active)
+CREATE INDEX VXBATCH_ActionSchedule_idx01  
+	ON VXBATCH_ActionSchedule(active)
 ;
-CREATE TABLE ScheduleLog  ( 
+CREATE TABLE VXBATCH_ActionScheduleLog  ( 
 	id         	int(11) AUTO_INCREMENT NOT NULL,
 	script     	varchar(200) NOT NULL,
 	startTime  	timestamp NULL DEFAULT null,
@@ -43,11 +43,11 @@ CREATE TABLE ScheduleLog  (
 	PRIMARY KEY(id) 
 )
 ;
-CREATE INDEX scheduleLog_idx01 ON ScheduleLog(script, startTime)
+CREATE INDEX scheduleLog_idx01 ON VXBATCH_ActionScheduleLog(script, startTime)
 ;
-CREATE INDEX ScheduleLog_statusCode_index ON ScheduleLog(statusCode)
+CREATE INDEX ScheduleLog_statusCode_index ON VXBATCH_ActionScheduleLog(statusCode)
 ;
-CREATE TABLE CommonSequenceData  ( 
+CREATE TABLE VXBATCH_CommonSequenceData  ( 
 	sequenceName     	varchar(100) NOT NULL,
 	sequenceIncrement	int(11) UNSIGNED NOT NULL DEFAULT 1,
 	sequenceMinValue 	int(11) UNSIGNED NOT NULL DEFAULT 1,
@@ -58,10 +58,10 @@ CREATE TABLE CommonSequenceData  (
 )
 ENGINE = MyISAM
 ;
-INSERT INTO CommonSequenceData(sequenceName, sequenceIncrement, sequenceMinValue, sequenceMaxValue, sequenceCurValue, sequenceCycle)
+INSERT INTO VXBATCH_CommonSequenceData(sequenceName, sequenceIncrement, sequenceMinValue, sequenceMaxValue, sequenceCurValue, sequenceCycle)
   VALUES('scheduleLogSeq', 1, 1, 99999999999, 8524433, 0)
 ;
-INSERT INTO ActionSchedule(script, intervalTime, idleTime, mainScript, preScript, postScript, errorScript, inputParam, active, scheduleType, cron, orderSeq, regUser, regDate, modUser, modDate)
+INSERT INTO VXBATCH_ActionSchedule(script, intervalTime, idleTime, mainScript, preScript, postScript, errorScript, inputParam, active, scheduleType, cron, orderSeq, regUser, regDate, modUser, modDate)
   VALUES('GLOBAL_CONFIG', 180, '02:00-05:00', NULL, 'crawler.Preprocessor', 'crawler.Postprocessor', 'common.ErrorProcessor', NULL, '', 'FD', NULL, 1, 'SYSTEM', NOW(), NULL, NULL)
 ;
 ```
